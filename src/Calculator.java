@@ -7,60 +7,76 @@ public class Calculator {
 
         Scanner scanner = new Scanner(System.in);
 
-        try {
-            System.out.print("첫 번째 숫자를 입력하세요: ");
-            int num1 = scanner.nextInt();
+        while(true) { // 계산기 반복을 위한 while문
 
-            if (num1 < 0) {
-                System.out.println("양의 정수(0 포함)를 입력해주세요"); // 양의 정수(0 포함)를 입력하지 않은 경우
-                return;
-            }
+            try {
+                System.out.print("첫 번째 숫자를 입력하세요: ");
+                int num1 = scanner.nextInt();
 
-            System.out.print("연산자를 입력하세요(+, -, *, /): ");
-            char op = scanner.next().charAt(0);
+                if (num1 < 0) {
+                    System.out.println("양의 정수(0 포함)를 입력해야합니다. 처음부터 다시 입력해주세요."); // 양의 정수(0 포함)를 입력하지 않은 경우 바로 재시작 시키기 위해서 문구 수정
+                    continue; // exit을 입력하기 전까지는 반복하도록 return에서 continue로 수정
+                }
 
-            System.out.print("두 번째 숫자를 입력하세요: ");
-            int num2 = scanner.nextInt();
+                System.out.print("연산자를 입력하세요(+, -, *, /): ");
+                String op = scanner.next(); // char 사용시 ++도 정상 연산자로 인식 / char는 첫글자만 읽기 때문에 그 이후에 다른 문자가 와도 정상으로 인식 따라서 string으로 변경
 
-            if (num2 < 0) {
-                System.out.println("양의 정수(0 포함)를 입력해주세요"); // 양의 정수(0 포함)를 입력하지 않은 경우
-                return;
-            }
+                if (!op.equals("+") && !op.equals("-") && !op.equals("*") && !op.equals("/")) { // char -> string으로 변경했으므로 != 가 아닌 equals문으로 변경
+                    System.out.println("지원하지 않는 연산자입니다. 처음부터 다시 입력해주세요."); // 연산자 잘 못 입력시 바로 재시작 시키기 위해서 switch문에서 default문 삭제하고 if문 추가
+                    continue;
+                }
 
-            int result = 0;
+                System.out.print("두 번째 숫자를 입력하세요: ");
+                int num2 = scanner.nextInt();
 
-            switch (op) {
-                case '+':
-                    result = num1 + num2;
-                    break;
+                if (num2 < 0) {
+                    System.out.println("양의 정수(0 포함)를 입력해야합니다. 처음부터 다시 입력해주세요."); // 양의 정수(0 포함)를 입력하지 않은 경우 바로 재시작 시키기 위해서 문구 수정
+                    continue; // exit을 입력하기 전까지는 반복하도록 return에서 continue로 수정
+                }
 
-                case '-':
-                    result = num1 - num2;
-                    break;
+                int result = 0;
 
-                case '*':
-                    result = num1 * num2;
-                    break;
-
-                case '/':
-                    // 0으로 나눌수 없도록
-                    if (num2 == 0) {
-                        System.out.println("나눗셈 연산에서 분모(두번째 숫자)에 0이 입력될 수 없습니다.");
-                        return;
-                    } else {
-                        result = num1 / num2;
+                switch (op) {
+                    case "+": // string으로 변경 '' -> ""
+                        result = num1 + num2;
                         break;
-                    }
 
-                default:
-                    System.out.println("지원하지 않는 연산자입니다."); // 정해진 연산자 입력하지 않을 시
+                    case "-": // string으로 변경 '' -> ""
+                        result = num1 - num2;
+                        break;
+
+                    case "*": // string으로 변경 '' -> ""
+                        result = num1 * num2;
+                        break;
+
+                    case "/": // string으로 변경 '' -> ""
+                        // 0으로 나눌수 없도록
+                        if (num2 == 0) {
+                            System.out.println("나눗셈 연산에서 분모(두번째 숫자)에 0이 입력될 수 없습니다.");
+                            continue; // exit을 입력하기 전까지는 반복하도록 return에서 continue로 수정
+                        } else {
+                            result = num1 / num2;
+                            break;
+                        }
+
+                }
+                System.out.println("결과: " + result);
+
+                String answer;
+                System.out.print("더 계산하시겠습니까? (exit 입력 시 종료): ");
+                answer = scanner.next();
+
+                if (answer.equalsIgnoreCase("exit")) {
+                    System.out.println("계산기를 종료합니다.");
                     return;
+                }
+
+
+            } catch (InputMismatchException e) {
+                System.out.println("양의 정수(0 포함)를 입력해주세요."); // 첫번째 숫자, 두번째 숫자에서 정수를 제외한 나머지를 입력한 경우
+                scanner.nextLine(); // 잘못된 입력 제거
+                continue; // exit을 입력하기 전까지는 반복하도록 continue입력
             }
-            System.out.println("결과: " + result);
-
-        } catch (InputMismatchException e) {
-            System.out.println("양의 정수(0 포함)를 입력해주세요."); // 첫번째 숫자, 두번째 숫자에서 정수를 제외한 나머지를 입력한 경우
         }
-
     }
 }
